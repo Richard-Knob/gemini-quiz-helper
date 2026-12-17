@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Quiz Utility Helper",
+  "version": "1.2.0",
+  "description": "Contextual Blooket & Kahoot (including self-hosted) assistant powered by Gemini with 15 RPM rate limiting.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Quiz Utility Helper"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "all_frames": true,
+      "css": [
+        "content.css"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
